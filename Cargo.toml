@@ -1,0 +1,15 @@
+[package]
+name = "cakec"
+version = "0.1.0"
+edition = "2021"
+description = "A verified C89 compiler targeting x86-64"
+
+[dependencies]
+hax-lib = { path = "/home/rusch/Projects/hax/hax-lib" }
+
+[[bin]]
+name = "cakec"
+path = "src/main.rs"
+
+[lib]
+crate-type = ["lib"]

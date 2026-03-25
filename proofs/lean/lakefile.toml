@@ -1,0 +1,42 @@
+name = "CakeC"
+version = "0.1.0"
+defaultTargets = ["TokenSpec", "Grammar", "Semantics", "IRSemantics", "LoweringCorrectness", "Adversarial"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.29.0-rc7"
+
+# Token spec: C89 lexical grammar
+[[lean_lib]]
+name = "TokenSpec"
+roots = ["TokenSpec"]
+
+# Grammar spec: C89 expression/statement grammar with precedence
+[[lean_lib]]
+name = "Grammar"
+roots = ["Grammar"]
+
+# Semantics: big-step evaluation of C89 expressions/statements over ℤ
+[[lean_lib]]
+name = "Semantics"
+roots = ["Semantics"]
+
+# IR semantics: three-address code evaluation
+[[lean_lib]]
+name = "IRSemantics"
+roots = ["IRSemantics"]
+
+# Lowering correctness: AST→IR preserves semantics
+[[lean_lib]]
+name = "LoweringCorrectness"
+roots = ["LoweringCorrectness"]
+
+# Adversarial analysis: wrong compilers that pass weak specs
+[[lean_lib]]
+name = "Adversarial"
+roots = ["Adversarial"]
